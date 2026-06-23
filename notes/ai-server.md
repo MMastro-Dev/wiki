@@ -46,20 +46,28 @@ Mount an Arctic P12 Slim PWM (120mm, 15mm thick) on the backplate via a Phanteks
 
 **Chassis fans (Tower 300 chimney setup)**
 
-| Position | Fan | Qty | Direction | Purpose |
-|---|---|---|---|---|
-| Bottom | Arctic P14 PWM (140mm) | 2 | Intake ↑ | Feed cool air directly into GPU fans |
-| Top | Arctic P14 PWM (140mm) | 2 | Exhaust ↑ | Pull hot GPU/CPU air out through mesh |
-| Rear | — | 0 | — | Leave empty — rear intake disrupts vertical chimney flow |
-| Backplate | Arctic P12 Slim PWM (120mm, 15mm) | 1 | Up ↑ | Aimed at rear VRAM pads via Phanteks bracket |
+| Position  | Fan                               | Qty | Source             | Direction | Purpose                                                  |
+| --------- | --------------------------------- | --- | ------------------ | --------- | -------------------------------------------------------- |
+| Bottom    | Arctic P14 PWM (140mm)            | 2   | Buy (5-pack)       | Intake ↑  | Feed cool air directly into GPU fans                     |
+| Top       | Included CT140 ARGB (140mm)       | 2-3 | Included with case | Exhaust ↑ | Pull hot GPU/CPU air out through mesh                    |
+| Rear      | —                                 | 0   | —                  | —         | Leave empty — rear intake disrupts vertical chimney flow |
+| Backplate | Arctic P12 Slim PWM (120mm, 15mm) | 1   | Buy                | Up ↑      | Aimed at rear VRAM pads via Phanteks bracket             |
 
-Total: 5 fans. Buy the Arctic P14 PWM 5-pack (~€30-35, use 4) + 1× P12 Slim (~€8-10).
+Total: 5-6 fans. Buy the Arctic P14 PWM 5-pack (~€30-35, use 2 for bottom, 3 spares for NAS/Main PC) + 1× P12 Slim (~€8-10). Included CT140 ARGB fans handle top exhaust and contribute to the gold LED theme.
+
+**Scrapped 120mm fans:** don't use. Stock fans from budget cases are typically non-PWM (3-pin, voltage-controlled only), have sleeve bearings (noisy after 1-2 years), and can't be speed-controlled via BIOS curves. Keep as emergency spares only.
 
 No rear fan: several Tower 300 builds report +3-5°C worse GPU temps with a rear intake because it creates crossflow that breaks the chimney column. The vertical path (bottom → GPU → CPU → top) works best sealed.
 
-**Fan curves:**
-- Bottom + top (same curve, matched RPM for neutral pressure): 600-800 RPM idle (inaudible), ramp to 1100-1300 RPM under sustained inference.
-- Backplate fan: tie to GPU temp if motherboard supports it, otherwise fixed ~800 RPM (~18 dBA, inaudible outside case).
+**Fan header limitation — B450M-A PRO MAX has only 2 headers:**
+- CPU_FAN1 (4-pin PWM): stock AMD Wraith Stealth cooler
+- SYS_FAN1 (4-pin PWM): **PWM fan hub** → all chassis fans
+
+A PWM fan hub (Arctic Case Fan Hub or similar, ~€8-10, SATA-powered) connects all 5-6 fans to the single SYS_FAN1 header. All fans share one PWM curve — acceptable because the chimney design benefits from matched intake/exhaust speeds. Control via BIOS (MSI Click BIOS → Hardware Monitor → fan curve editor) or MSI Center software in Windows/FanControl in Linux.
+
+**Fan curves (set in BIOS, target SYS_FAN1):**
+- 600-800 RPM idle (inaudible), ramp to 1100-1300 RPM at 70°C+ CPU temp.
+- Under sustained inference, CPU temp tracks GPU load (shared case air), so CPU-based curve effectively responds to GPU work too.
 - GPU fans (IceStorm 2.0 stock curve): with good bottom intake, they stay at ~1200-1400 RPM under load vs ~1800 RPM without — significant noise reduction.
 
 **Expected thermals (sustained 320W inference, ambient 25°C):**
@@ -67,6 +75,54 @@ No rear fan: several Tower 300 builds report +3-5°C worse GPU temps with a rear
 - VRAM junction: ~86-94°C (vs ~100-108°C without thermal mod + backplate fan)
 - CPU: ~55-60°C (65W Ryzen 3600X barely notices)
 - Noise at 1m: ~28-32 dBA (quiet conversation level)
+
+---
+
+### Aesthetics & LED Configuration
+
+**Theme:** green (case) + gold/yellow (LEDs) + black (components).
+
+The Tower 300 Turquoise provides the green tone. All internal components are already black. Gold/yellow ARGB lighting completes the palette. No PCIe lanes are used — LED headers are simple 5V/12V signal lines on the motherboard.
+
+**MSI B450M-A PRO MAX LED headers:**
+
+| Header | Type | Voltage | Devices |
+|---|---|---|---|
+| JRAINBOW1 | 3-pin addressable ARGB | 5V | Supports daisy-chain or splitter |
+| JRGB1 | 4-pin non-addressable RGB | 12V | All LEDs same color (fine for solid gold) |
+
+Both headers carry no data bus load — they're GPIO-level signals, completely independent of PCIe.
+
+**LED components:**
+
+| Item | Purpose | Connection | Price (EU) |
+|---|---|---|---|
+| ARGB LED strip (30-40cm, 5V 3-pin) | Motherboard/GPU area glow | JRAINBOW1 (via splitter) | €8-12 |
+| M.2 ARGB heatsink (2280 size) | NVMe accent + thermal benefit | JRAINBOW1 (via splitter) | €10-15 |
+| 3-pin ARGB 1-to-5 splitter | Connect all ARGB devices to single header | JRAINBOW1 | €5-8 |
+
+**Recommended products:**
+
+- **M.2 heatsink:** Thermalright HR-09 2280 ARGB (~€12) — aluminum heatsink with embedded ARGB strip. Keeps the PM981 cool and adds accent lighting. Passive thermal improvement too (NVMe under sustained writes benefits).
+- **LED strip:** Phanteks NEON Digital RGB 40cm (~€15-18) for a premium diffused look, or a generic 5V ARGB strip (~€8-12) for budget. Mount along the bottom edge of the motherboard or along the GPU backplate area.
+- **Splitter:** generic 3-pin ARGB 1-to-5 passive splitter (~€5-8). Connects: included CT140 ARGB fans (daisy-chained) + LED strip + M.2 heatsink → all from JRAINBOW1.
+
+**Color control:**
+- Linux: OpenRGB (open-source, supports MSI boards + ARGB headers). Set all devices to solid gold (#FFD700) or amber (#FFBF00).
+- BIOS: MSI Mystic Light in Click BIOS allows setting LED color without booting into OS.
+- All ARGB devices on the same header display the same color by default — perfect for a unified gold theme.
+
+**Wiring route (clean cable path):**
+1. JRAINBOW1 → short 3-pin extension → ARGB splitter (mount splitter behind motherboard tray)
+2. Splitter output 1 → CT140 ARGB fans (daisy-chain between them, cables run behind top panel)
+3. Splitter output 2 → LED strip (route along motherboard edge, tuck excess behind tray)
+4. Splitter output 3 → M.2 ARGB heatsink (short cable, sits next to header)
+5. PWM fan hub → mount on case floor or behind tray, SATA power from PSU, single 4-pin to SYS_FAN1
+6. All fan PWM cables route to hub behind the motherboard tray
+
+The Tower 300's vertical layout with dual-chamber design provides good cable routing space behind the motherboard panel.
+
+**Total aesthetic budget: ~€23-35**
 
 ### Case Selection
 

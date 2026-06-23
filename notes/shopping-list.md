@@ -91,12 +91,16 @@ CX600 replaced by Corsair HX850i (€60, used). HX850i is Platinum, fully modula
 | 32GB DDR4 3200MHz S3+ DragonHeart XMP (2x16GB DIMM) | ✅ Acquired | €130 | ~€130 |
 | Samsung PM981 500GB NVMe Gen3 | ✅ Acquired | €43 | ~€43 |
 | Thermaltake Tower 300 (mATX) | **To buy** | €90-110 | ~€100 |
-| Arctic P14 PWM 5-pack (use 4: 2 bottom intake, 2 top exhaust) | **To buy** | €30-35 | - |
+| Arctic P14 PWM 5-pack (use 2 bottom intake, 3 spares) | **To buy** | €30-35 | - |
 | Arctic P12 Slim PWM (backplate fan) | **To buy** | €8-10 | - |
 | Phanteks Universal Fan Bracket (backplate mount) | **To buy** | €8-12 | - |
-| **Subtotal (to buy)** | | **€136-167** | |
+| Arctic Case Fan Hub (PWM, SATA-powered, up to 10 fans) | **To buy** | €8-10 | - |
+| ARGB LED strip 30-40cm (5V 3-pin) | **To buy** | €8-12 | - |
+| M.2 ARGB heatsink 2280 (Thermalright HR-09 ARGB or similar) | **To buy** | €10-15 | - |
+| 3-pin ARGB 1-to-5 splitter cable | **To buy** | €5-8 | - |
+| **Subtotal (to buy)** | | **€167-212** | |
 | **Already spent** | | **€1,198** | |
-| **Total build cost** | | **€1,334-1,365** | |
+| **Total build cost** | | **€1,365-1,410** | |
 | **Total system value** | | | **~€1,415** |
 
 

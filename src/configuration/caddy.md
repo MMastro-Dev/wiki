@@ -113,12 +113,30 @@ Admin tier: LAN/VPN IP check first, then OIDC session check.
 }
 ```
 
+### `require_local`
+
+Local tier: LAN/VPN IP check only — no OIDC session required. Use for internal tools that manage their own accounts (e.g. SonarQube).
+
+```caddy
+(require_local) {
+    @untrusted {
+        not remote_ip 192.168.178.0/24
+        not remote_ip 10.0.0.0/8      # ← update to actual WireGuard subnet
+    }
+    handle @untrusted {
+        respond 403
+    }
+}
+```
+
+> **Grey cloud required.** Orange cloud hides the real client IP behind Cloudflare's ranges, causing LAN IP checks to always fail with 403. Set the DNS record to grey cloud for any `require_local` service.
+
 ## Adding a New Site Block
 
 ```caddy
 subdomain.mmastro.dev {
     import security_headers_no_CSP
-    import require_auth          # or require_auth_admin for Admin tier
+    import require_auth          # or require_auth_admin / require_local for other tiers
 
     reverse_proxy localhost:PORT {
         header_up X-Forwarded-User {http.request.header.X-Auth-Request-User}

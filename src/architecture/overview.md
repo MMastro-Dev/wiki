@@ -12,6 +12,7 @@ flowchart TD
     PID["Pocket ID (OIDC)\nlogin.mmastro.dev\nlocalhost:1411"]
     STANDARD["Standard tier\nphotos :2283\nbudget :5006\nmemos  :5230\ndrive  :8010"]
     ADMIN["Admin tier\nmail :8025\ngit  :3000\nwiki :1240\ndns  :8088"]
+    LOCAL["Local tier\nIP check only — no OIDC"]
 
     INTERNET -->|HTTPS| CF
     CF -->|"HTTPS (443)"| CADDY
@@ -20,6 +21,7 @@ flowchart TD
     FA -->|"401 — no session"| PID
     FA -->|"202 — session valid"| STANDARD
     FA -->|"202 — session valid"| ADMIN
+    CADDY --> LOCAL
 ```
 
 ## Component Roles
@@ -49,6 +51,9 @@ flowchart TD
     FA_ADM["forward_auth\noauth2-proxy /oauth2/auth"]
     OK_ADM([Pass through to backend])
     REDIR_ADM([Redirect to Pocket ID])
+    LOCAL{Local tier?}
+    IPCHECK_L{IP in trusted range?}
+    PASS_L([Pass through to backend])
 
     REQ --> NOAUTH
     NOAUTH -->|Yes| PASSTHROUGH
@@ -62,6 +67,10 @@ flowchart TD
     IPCHECK -->|Trusted| FA_ADM
     FA_ADM -->|"202 valid session"| OK_ADM
     FA_ADM -->|"401 no session"| REDIR_ADM
+    ADMIN -->|No| LOCAL
+    LOCAL -->|Yes| IPCHECK_L
+    IPCHECK_L -->|Not trusted| F403
+    IPCHECK_L -->|Trusted| PASS_L
 ```
 
 ## Data Flow for Native OIDC Services

@@ -17,7 +17,15 @@
 - [x] **H1.5** GPU thermal mod applied — heatsink (€100), thermal pads (€40), thermal paste (€10). Video output confirmed and stress test passed. *(2026-05-28)*
 - [ ] **H1.6** Mount modded GPU in case (PCIe 3.0 x16). Connect 2x 8-pin PCIe power.
 - [ ] **H1.7** Connect PSU (24-pin ATX + 8-pin CPU), case fans, front panel.
-- [ ] **H1.8** Boot test: BIOS, confirm CPU/RAM/NVMe detected, set XMP, set boot order.
+- [ ] **H1.8** Install PWM fan hub — mount behind motherboard tray or on case floor. Connect SATA power from PSU, 4-pin PWM to SYS_FAN1.
+- [ ] **H1.9** Connect fans to PWM hub: 2x Arctic P14 (bottom intake) + included CT140 ARGB fans (top exhaust) + Arctic P12 Slim (backplate via Phanteks bracket).
+- [ ] **H1.10** Install M.2 ARGB heatsink on Samsung PM981 NVMe.
+- [ ] **H1.11** Mount ARGB LED strip along motherboard bottom edge or GPU backplate area. Route cable behind tray.
+- [ ] **H1.12** Connect ARGB splitter to JRAINBOW1 header. Connect: CT140 ARGB fan chain + LED strip + M.2 heatsink to splitter outputs.
+- [ ] **H1.13** Route and tidy all cables — fan PWM cables behind tray to hub, ARGB cables behind tray to splitter, PSU cables via bottom channel.
+- [ ] **H1.14** Boot test: BIOS, confirm CPU/RAM/NVMe detected, set XMP, set boot order.
+- [ ] **H1.15** Configure fan curve in BIOS (MSI Click BIOS → Hardware Monitor): SYS_FAN1 ramp 600 RPM idle → 1300 RPM at 70°C.
+- [ ] **H1.16** Set LED color via BIOS (MSI Mystic Light) or OpenRGB in Linux: solid gold (#FFD700) on all ARGB devices.
 
 ### OS and Base Configuration
 
@@ -61,7 +69,9 @@
 
 - Parts acquired: RTX 3090 (€765), GPU thermal mod (€150 — heatsink, thermal pads, thermal paste), Corsair HX1000i (€110), 32GB DDR4 (€130), Samsung PM981 500GB NVMe (€43).
 - GPU thermal mod complete and tested (video output + stress test, 2026-05-28).
-- Still to buy: Thermaltake Tower 300 case (~€90-110), Arctic P14 PWM 5-pack (~€30-35), Arctic P12 Slim PWM (~€8-10), Phanteks Universal Fan Bracket (~€8-12).
+- Still to buy: Thermaltake Tower 300 case (~€90-110), Arctic P14 PWM 5-pack (~€30-35), Arctic P12 Slim PWM (~€8-10), Phanteks Universal Fan Bracket (~€8-12), Arctic Case Fan Hub (~€8-10), ARGB LED strip (~€8-12), M.2 ARGB heatsink (~€10-15), ARGB splitter (~€5-8). Total remaining: ~€167-212.
 - H1.1 is blocked until the Tower 300 is purchased.
-- See [notes/ai-server.md](../ai-server.md) for full GPU choice rationale and thermal mod plan.
+- Scrapped 120mm fans: do NOT use — non-PWM, noisy, no speed control. Keep as emergency spares only.
+- Included CT140 ARGB fans handle top exhaust and contribute gold LED to theme.
+- See [notes/ai-server.md](../ai-server.md) for full GPU choice rationale, thermal mod plan, and aesthetics/LED section.
 - See [notes/deployment-checklist.md](../deployment-checklist.md) for the purchases ledger.

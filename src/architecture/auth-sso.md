@@ -22,7 +22,7 @@ is automatically authenticated on `budget.mmastro.dev` without a second login.
 | Secure flag | Yes (HTTPS only) |
 | HttpOnly | Yes |
 
-## Two Auth Tiers
+## Auth Tiers
 
 ### Standard Tier (`require_auth`)
 
@@ -39,6 +39,16 @@ IP check runs **before** the OIDC gate:
 Trusted ranges are defined in the Caddyfile `require_auth_admin` snippet.
 See the `require_auth_admin` snippet in the Caddyfile for current values and the WireGuard placeholder note.
 
+### Local Tier (`require_local`)
+
+IP check only — no OIDC gate at all:
+1. If `remote_ip` is not in a trusted range → immediate `403`
+2. If `remote_ip` is trusted → request passes straight through
+
+No session cookie is issued or checked. User identity headers (`X-Auth-Request-User` etc.) are not set. Use this tier only for services that manage their own authentication internally.
+
+> **Grey cloud required.** If the Cloudflare DNS record is orange-cloud, Caddy receives Cloudflare's IP instead of the client's, and the LAN check always fails. Set the A record to grey cloud (DNS-only) for any `require_local` service.
+
 ## Native OIDC Services
 
 Three services maintain their own OIDC sessions with Pocket ID independently of oauth2-proxy.
@@ -52,9 +62,12 @@ Pocket ID's shared session means no second login prompt.
 
 > **Note on Gitea slug case-sensitivity:** The Pocket ID OIDC client in Gitea must be named exactly `pocket-id` (lowercase). The Caddyfile login redirect uses `/user/oauth2/pocket-id` — this slug must match the name set in Gitea's Authentication Sources. If you recreate the source with a different capitalisation, update both.
 
-## Adding OIDC Protection to a New Service
+## Adding Auth Protection to a New Service
 
-1. Add `import require_auth` (Standard) or `import require_auth_admin` (Admin) to the service's Caddy site block.
+1. Add the appropriate snippet to the service's Caddy site block:
+   - `import require_auth` — Standard (OIDC session, any IP)
+   - `import require_auth_admin` — Admin (LAN/VPN IP + OIDC session)
+   - `import require_local` — Local (LAN/VPN IP only, no login prompt)
 2. If the service also needs a native OIDC session:
    - Create a new OIDC client in Pocket ID (`login.mmastro.dev/admin`)
    - Set the callback URL to `https://SUBDOMAIN/your-service-callback-path`

@@ -22,8 +22,9 @@ applyTo: 'src/architecture/**, src/configuration/**, src/services/**, src/operat
 | None | — | Public or self-authenticated |
 | Standard | `import require_auth` | oauth2-proxy OIDC session |
 | Admin | `import require_auth_admin` | OIDC session + LAN/VPN IP (`192.168.178.0/24`) |
+| Local | `import require_local` | LAN/VPN IP only — no OIDC, no login prompt |
 
-Admin tier: IP check runs first → 403 for untrusted IPs before showing login.
+Local tier: grey-cloud DNS required (orange cloud hides real client IP, breaking IP check).
 
 ## Services and Ports
 
